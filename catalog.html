@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Каталог</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f8f8f8;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Верхняя панель */
+    header {
+      background: #fff;
+      padding: 10px 20px;
+      border-bottom: 1px solid #ddd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .top-right {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .top-right input {
+      padding: 5px;
+    }
+
+    /* Боковая панель */
+    .sidebar {
+      height: 100%;
+      width: 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background-color: #fff;
+      overflow-x: hidden;
+      transition: 0.3s;
+      padding-top: 60px;
+      border-right: 1px solid #ddd;
+      z-index: 1000;
+    }
+
+    .sidebar a {
+      padding: 10px 20px;
+      text-decoration: none;
+      font-size: 18px;
+      color: #333;
+      display: block;
+      transition: 0.2s;
+    }
+
+    .sidebar a:hover {
+      background-color: #f0f0f0;
+    }
+
+    .openbtn {
+      font-size: 20px;
+      cursor: pointer;
+      background-color: #333;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+    }
+
+    .closebtn {
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      font-size: 30px;
+      cursor: pointer;
+    }
+
+    /* Контент */
+    .products {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      width: 200px;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+
+    .card h3 {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    .card p {
+      color: #555;
+    }
+
+    .card button {
+      margin-top: 10px;
+      padding: 8px;
+      width: 100%;
+      background: #333;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .card button:hover {
+      background: #555;
+    }
+.cart-icon {
+  width: 24px;
+  height: 24px;
+}
+
+#cartButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+}
+
+#cartCount {
+  background: #000;
+  color: #fff;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 14px;
+}
+
+
+ #toast {
+  visibility: hidden;
+  max-width: 320px;
+  background-color: #333;
+  color: #fff;
+  text-align: left;
+  border-radius: 6px;
+  padding: 10px 14px;
+  position: fixed;
+  top: 70px;   /* чуть ниже верхнего края */
+  right: 20px; /* справа */
+  z-index: 1001;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+#toast img {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+#toast.show {
+  visibility: visible;
+  animation: fadein 0.4s, fadeout 0.4s 2.6s;
+}
+
+@keyframes fadein {
+  from {opacity: 0; transform: translateY(-10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes fadeout {
+  from {opacity: 1; transform: translateY(0);}
+  to {opacity: 0; transform: translateY(-10px);}
+}
+
+
+
+  </style>
+</head>
+<body>
+
+<!-- Верхняя панель -->
+<header>
+  <button class="openbtn" onclick="openNav()">☰ Меню</button>
+  <div class="top-right">
+    <a href="cart.html" id="cartButton">
+      <svg class="cart-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M6 7V6a6 6 0 1112 0v1h2a1 1 0 011 1v13a1 1 0 01-1 1H4a1 1 0 01-1-1V8a1 1 0 011-1h2zm2 0h8V6a4 4 0 00-8 0v1z" 
+              fill="none" stroke="black" stroke-width="2"/>
+      </svg>
+      <span id="cartCount">0</span>
+    </a>
+    <input type="text" placeholder="Поиск товаров...">
+  </div>
+</header>
+
+
+<!-- Боковая панель -->
+<div id="mySidebar" class="sidebar">
+  <span class="closebtn" onclick="closeNav()">×</span>
+  <a href="index.html">Главная</a>
+  <a href="catalog.html">Каталог</a>
+  <a href="brands.html">Бренды</a>
+  <a href="new.html">Новинки</a>
+  <a href="sale.html">Акции</a>
+  <a href="contacts.html">Контакты</a>
+</div>
+
+<!-- Контент -->
+<div class="products">
+  <div class="card">
+    <img src="https://cdn-image.oliveyoung.com/prdtImg/1415/9b27d476-3b82-47cb-b531-b4194810e423.jpg?RS=1500x1500&AR=0&SF=webp&QT=80/200x150" alt="Товар 1">
+    <h3>Torriden Dive-in Soothing Cream 100ml Double Pack</h3>
+    <p>Цена: 2500 ₸</p>
+    <button onclick="addToCart('Torriden Dive-in Soothing Cream 100ml Double Pack', 2500, 'https://cdn-image.oliveyoung.com/prdtImg/1415/9b27d476-3b82-47cb-b531-b4194810e423.jpg')">Добавить</button>
+
+  </div>
+
+ <div class="card">
+  <img src="https://cdn-image.oliveyoung.com/prdtImg/1843/80e5316e-ff05-406a-945f-9a723e4fbb44.jpg?RS=1500x1500&AR=0&SF=webp&QT=80/200x150" alt="Товар 2">
+  <h3>UNOVE Deep Damage Treatment EX 320mL Double Pack</h3>
+  <p>Цена: 3000 ₸</p>
+  <button onclick="addToCart('UNOVE Deep Damage Treatment EX 320mL Double Pack', 3000, 'https://cdn-image.oliveyoung.com/prdtImg/1843/80e5316e-ff05-406a-945f-9a723e4fbb44.jpg')">Добавить</button>
+</div>
+
+<div class="card">
+  <img src="https://cdn-image.oliveyoung.com/prdtImg/1323/b7f46539-b67b-4397-9cb6-079152b97107.jpeg?RS=1500x1500&AR=0&SF=webp&QT=80/200x150" alt="Товар 3">
+  <h3>medicube PDRN Pink Peptide Ampoule 30ml Refill Set</h3>
+  <p>Цена: 4500 ₸</p>
+  <button onclick="addToCart('medicube PDRN Pink Peptide Ampoule 30ml Refill Set', 4500, 'https://cdn-image.oliveyoung.com/prdtImg/1323/b7f46539-b67b-4397-9cb6-079152b97107.jpeg')">Добавить</button>
+</div>
+
+<div id="toast"></div>
+
+
+</div>
+
+<script>
+function addToCart(name, price, imageUrl) {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.push({ name, price, imageUrl });
+  localStorage.setItem("cart", JSON.stringify(cart));
+  showToast(name + " добавлен в корзину!", imageUrl);
+}
+
+function showToast(message, imageUrl) {
+  const toast = document.getElementById("toast");
+  toast.innerHTML = `<img src="${imageUrl}" alt="товар"><span>${message}</span>`;
+  toast.className = "show";
+  setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 3000);
+}
+
+
+
+
+  function openNav() {
+    document.getElementById("mySidebar").style.width = "250px";
+  }
+
+  function closeNav() {
+    document.getElementById("mySidebar").style.width = "0";
+  }
+ function updateCartButton() {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  document.getElementById("cartCount").innerText = cart.length;
+}
+
+function addToCart(name, price, imageUrl) {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.push({ name, price, imageUrl });
+  localStorage.setItem("cart", JSON.stringify(cart));
+
+  showToast(name + " добавлен в корзину!", imageUrl);
+  updateCartButton(); // обновляем количество на иконке
+}
+
+window.onload = updateCartButton;
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Cosmetic Shop</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Верхняя панель */
+    header {
+      background: #f8f8f8;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .top-right {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .top-right input {
+      padding: 5px;
+    }
+
+    /* Боковая панель */
+    .sidebar {
+      height: 100%;
+      width: 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background-color: #fff;
+      overflow-x: hidden;
+      transition: 0.3s;
+      padding-top: 60px;
+      border-right: 1px solid #ddd;
+      z-index: 1000;
+    }
+
+    .sidebar a {
+      padding: 10px 20px;
+      text-decoration: none;
+      font-size: 18px;
+      color: #333;
+      display: block;
+      transition: 0.2s;
+    }
+
+    .sidebar a:hover {
+      background-color: #f0f0f0;
+    }
+
+    .openbtn {
+      font-size: 20px;
+      cursor: pointer;
+      background-color: #333;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+    }
+
+    .closebtn {
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      font-size: 30px;
+      cursor: pointer;
+    }
+
+    /* Контент */
+    .content {
+      flex: 1;
+      padding: 20px;
+    }
+
+    /* Футер */
+    footer {
+      background: #f8f8f8;
+      border-top: 1px solid #ddd;
+      padding: 20px;
+      margin-top: auto;
+    }
+
+    .footer-container {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .footer-section {
+      flex: 1;
+      min-width: 200px;
+      margin: 10px;
+    }
+
+    .footer-section h4 {
+      margin-bottom: 10px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Верхняя панель -->
+  <header>
+    <button class="openbtn" onclick="openNav()">☰ Меню</button>
+   <div class="top-right" id="userPanel">
+  <!-- сюда JS вставит нужные кнопки -->
+</div>
+
+<script>
+  const isLoggedIn = localStorage.getItem("isLoggedIn");
+  const userName = localStorage.getItem("userName");
+
+  const panel = document.getElementById("userPanel");
+
+  if (isLoggedIn === "true") {
+    panel.innerHTML = `
+      <span> ${userName}</span>
+      <a href="cart.html">Корзина</a>
+      <button onclick="logout()">Выйти</button>
+      <input type="text" placeholder="Поиск товаров...">
+    `;
+  } else {
+    panel.innerHTML = `
+      <a href="login.html">Вход</a>
+      <a href="cart.html">Корзина</a>
+      <input type="text" placeholder="Поиск товаров...">
+    `;
+  }
+
+  function logout() {
+    localStorage.setItem("isLoggedIn", "false");
+    window.location.href = "login.html"; // возвращаем на страницу входа
+  }
+</script>
+
+  </header>
+
+  <!-- Боковая панель -->
+  <div id="mySidebar" class="sidebar">
+    <span class="closebtn" onclick="closeNav()">×</span>
+    <a href="index.html">Главная</a>
+    <a href="catalog.html">Каталог</a>
+    <a href="brands.html">Бренды</a>
+    <a href="new.html">Новинки</a>
+    <a href="sale.html">Акции</a>
+    <a href="contacts.html">Контакты</a>
+  </div>
+
+ <body>
+  <h1>Главная страница</h1>
+  <div id="welcome"></div>
+
+  <script>
+const isLoggedIn = localStorage.getItem("isLoggedIn");
+const userName = localStorage.getItem("userName");
+
+if (isLoggedIn === "true") {
+  document.getElementById("welcome").innerText =
+    "Добро пожаловать, " + userName + "!";
+} else {
+  document.getElementById("welcome").innerText =
+    "Вы не авторизованы. Пожалуйста, войдите.";
+}
+
+  </script>
+</body>
+
+
+  <!-- Футер -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section">
+        <h4>Контакты</h4>
+        <p>Email: onyxqzzz@gmail.com</p>
+        <p>Телефон: +7 (708) 353‑96‑48</p>
+        <p>Адрес: г. Алматы, ул. Талбесик, 119</p>
+      </div>
+
+      <div class="footer-section">
+        <h4>Информация</h4>
+        <a href="delivery.html">Доставка и оплата</a><br>
+        <a href="privacy.html">Политика конфиденциальности</a><br>
+        <a href="terms.html">Условия использования</a>
+      </div>
+
+      <div class="footer-section">
+        <h4>Мы в соцсетях</h4>
+        <a href="https://www.instagram.com/63.362.73?igsh=MTd4N2s4cW1iZXAwMA%3D%3D&utm_source=qr" target="_blank">Instagram</a> | 
+        <a href="#">Facebook</a> | 
+        <a href="#">TikTok</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Cosmetic Shop. Все права защищены.
+    </div>
+  </footer>
+
+  <script>
+    function openNav() {
+      document.getElementById("mySidebar").style.width = "250px";
+    }
+
+    function closeNav() {
+      document.getElementById("mySidebar").style.width = "0";
+    }
+  </script>
+
+</body>
+</html>
